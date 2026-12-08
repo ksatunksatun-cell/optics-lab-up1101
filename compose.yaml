@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: lens_tikhonov
+      POSTGRES_HOST_AUTH_METHOD: trust
+    command: ["postgres", "-c", "listen_addresses="]
+    volumes:
+      - data:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+      - ./sql:/project/sql:ro
+      - ./checks:/project/checks:ro
+      - ./init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          psql -U postgres -d lens_tikhonov -Atc "SELECT 1 FROM pg_roles WHERE rolname='lens_tikhonov_op'" | grep -q 1
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  web:
+    build: .
+    ports: ["127.0.0.1:8081:8080"]
+    environment:
+      PGDATABASE: lens_tikhonov
+      PGHOST: /var/run/postgresql
+      PGUSER: lens_tikhonov_op
+    volumes: [socket:/var/run/postgresql]
+    depends_on:
+      db:
+        condition: service_healthy
+volumes:
+  data:
+  socket:

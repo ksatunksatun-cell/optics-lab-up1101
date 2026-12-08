@@ -1,0 +1,203 @@
+A03 / несуществующее устройство | sc_owner | 23503
+BEGIN
+SET
+ERROR:  23503: insert or update on table "tickets" violates foreign key constraint "tickets_gear_id_fkey"
+DETAIL:  Key (gear_id)=(-1) is not present in table "gear".
+SCHEMA NAME:  atelier
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_gear_id_fkey
+LOCATION:  ri_ReportViolation, ri_triggers.c:2654
+A04 / дубликат | sc_owner | 23505
+BEGIN
+SET
+ERROR:  23505: duplicate key value violates unique constraint "tariffs_title_key"
+DETAIL:  Key (title)=(Диагностика) already exists.
+SCHEMA NAME:  atelier
+TABLE NAME:  tariffs
+CONSTRAINT NAME:  tariffs_title_key
+LOCATION:  _bt_check_unique, nbtinsert.c:666
+A04 / NULL | sc_owner | 23502
+BEGIN
+SET
+ERROR:  23502: null value in column "display_name" of relation "technicians" violates not-null constraint
+DETAIL:  Failing row contains (6, null).
+SCHEMA NAME:  atelier
+TABLE NAME:  technicians
+COLUMN NAME:  display_name
+LOCATION:  ExecConstraints, execMain.c:2038
+A04 / количество | sc_owner | 23514
+BEGIN
+SET
+ERROR:  23514: new row for relation "jobs" violates check constraint "jobs_quantity_check"
+DETAIL:  Failing row contains (1, 2, 0, 1450.00).
+SCHEMA NAME:  atelier
+TABLE NAME:  jobs
+CONSTRAINT NAME:  jobs_quantity_check
+LOCATION:  ExecConstraints, execMain.c:2090
+A04 / завершение без даты | sc_owner | 23514
+BEGIN
+SET
+ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_check2"
+DETAIL:  Failing row contains (1, 1, 1, 2026-11-01, 2026-11-06, done, null).
+SCHEMA NAME:  atelier
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_check2
+LOCATION:  ExecConstraints, execMain.c:2090
+A04 / срок до приёма | sc_owner | 23514
+BEGIN
+SET
+ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_check"
+DETAIL:  Failing row contains (1, 1, 1, 2026-11-01, 2026-10-31, accepted, null).
+SCHEMA NAME:  atelier
+TABLE NAME:  tickets
+CONSTRAINT NAME:  tickets_check
+LOCATION:  ExecConstraints, execMain.c:2090
+A07 / ошибочная вторая позиция | sc_owner | 23514
+BEGIN
+SET
+INSERT 0 1
+ERROR:  23514: new row for relation "jobs" violates check constraint "jobs_quantity_check"
+DETAIL:  Failing row contains (12063, 2, 0, 100.00).
+SCHEMA NAME:  atelier
+TABLE NAME:  jobs
+CONSTRAINT NAME:  jobs_quantity_check
+LOCATION:  ExecConstraints, execMain.c:2090
+A10 / чтение и ввод | lens_tikhonov_op | успех
+BEGIN
+SET
+   current_user   | tickets | items 
+------------------+---------+-------
+ lens_tikhonov_op |   12060 | 12120
+(1 row)
+
+INSERT 0 1
+INSERT 0 1
+ quantity 
+----------
+        2
+(1 row)
+
+UPDATE 1
+ status  
+---------
+ working
+(1 row)
+
+UPDATE 1
+ROLLBACK
+A11 / чтение | lens_tikhonov_ro | успех
+BEGIN
+SET
+   current_user   | tickets | items 
+------------------+---------+-------
+ lens_tikhonov_ro |   12060 | 12120
+(1 row)
+
+ROLLBACK
+DELETE | lens_tikhonov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table tickets
+LOCATION:  aclcheck_error, aclchk.c:2843
+справочник | lens_tikhonov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table tariffs
+LOCATION:  aclcheck_error, aclchk.c:2843
+DDL | lens_tikhonov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for schema atelier
+LINE 1: CREATE TABLE atelier.test_denied(x int);
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+DDL public | lens_tikhonov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for schema public
+LINE 1: CREATE TABLE public.test_denied(x int);
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+TEMP | lens_tikhonov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied to create temporary tables in database "lens_tikhonov"
+LINE 1: CREATE TEMP TABLE test_denied(x int);
+                          ^
+LOCATION:  InitTempTableNamespace, namespace.c:4426
+роль | lens_tikhonov_op | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied to create role
+DETAIL:  Only roles with the CREATEROLE attribute may create roles.
+LOCATION:  CreateRole, user.c:316
+атрибуты роли и членство | lens_tikhonov_op | успех
+BEGIN
+SET
+     rolname      | rolsuper | rolcreatedb | rolcreaterole | rolinherit | has_membership 
+------------------+----------+-------------+---------------+------------+----------------
+ lens_tikhonov_op | f        | f           | f             | f          | f
+(1 row)
+
+ROLLBACK
+DELETE | lens_tikhonov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table tickets
+LOCATION:  aclcheck_error, aclchk.c:2843
+справочник | lens_tikhonov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table tariffs
+LOCATION:  aclcheck_error, aclchk.c:2843
+DDL | lens_tikhonov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for schema atelier
+LINE 1: CREATE TABLE atelier.test_denied(x int);
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+DDL public | lens_tikhonov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for schema public
+LINE 1: CREATE TABLE public.test_denied(x int);
+                     ^
+LOCATION:  aclcheck_error, aclchk.c:2843
+TEMP | lens_tikhonov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied to create temporary tables in database "lens_tikhonov"
+LINE 1: CREATE TEMP TABLE test_denied(x int);
+                          ^
+LOCATION:  InitTempTableNamespace, namespace.c:4426
+роль | lens_tikhonov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied to create role
+DETAIL:  Only roles with the CREATEROLE attribute may create roles.
+LOCATION:  CreateRole, user.c:316
+атрибуты роли и членство | lens_tikhonov_ro | успех
+BEGIN
+SET
+     rolname      | rolsuper | rolcreatedb | rolcreaterole | rolinherit | has_membership 
+------------------+----------+-------------+---------------+------------+----------------
+ lens_tikhonov_ro | f        | f           | f             | f          | f
+(1 row)
+
+ROLLBACK
+A11 / запись запрещена | lens_tikhonov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table tickets
+LOCATION:  aclcheck_error, aclchk.c:2843
+A11 / запись запрещена | lens_tikhonov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table tickets
+LOCATION:  aclcheck_error, aclchk.c:2843
+A11 / запись запрещена | lens_tikhonov_ro | 42501
+BEGIN
+SET
+ERROR:  42501: permission denied for table jobs
+LOCATION:  aclcheck_error, aclchk.c:2843

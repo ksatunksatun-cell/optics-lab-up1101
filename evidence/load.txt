@@ -1,0 +1,32 @@
+BEGIN
+SET
+INSERT 0 12000
+COMMIT
+   object    | count 
+-------------+-------
+ owners      |    24
+ gear        |    38
+ technicians |     5
+ tariffs     |    10
+ tickets     | 12060
+ jobs        | 12120
+(6 rows)
+
+  status   | count 
+-----------+-------
+ accepted  |  2412
+ cancelled |  2412
+ done      |  4824
+ working   |  2412
+(4 rows)
+
+ technician_id 
+---------------
+             5
+(1 row)
+
+ owner_id 
+----------
+       24
+(1 row)
+

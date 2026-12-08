@@ -1,0 +1,4 @@
+catalog: ['gear', 'technicians', 'tariffs']
+queue: 60
+create: 12065
+result: {"id": 12065, "model": "Камера Север", "client": "Ирина Лунова", "master": "Лев Мирный", "status": "done", "total": 1000.0, "kit": "Крышка", "symptom": "Промах фокуса", "finding": "Проверка мишени", "qc_passed": true}

@@ -1,0 +1,1 @@
+WITH changed AS (UPDATE atelier.tickets SET status='working' WHERE ticket_id=($1::jsonb->>'id')::int AND status='accepted' RETURNING ticket_id) SELECT (SELECT to_json(ticket_id) FROM changed) AS result

@@ -1,0 +1,28 @@
+   object    | count 
+-------------+-------
+ owners      |    24
+ gear        |    38
+ technicians |     5
+ tariffs     |    10
+ tickets     |    60
+ jobs        |   120
+(6 rows)
+
+  status   | count 
+-----------+-------
+ accepted  |    12
+ cancelled |    12
+ done      |    24
+ working   |    12
+(4 rows)
+
+ technician_id 
+---------------
+             5
+(1 row)
+
+ owner_id 
+----------
+       24
+(1 row)
+
