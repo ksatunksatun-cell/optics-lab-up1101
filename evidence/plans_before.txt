@@ -2,18 +2,18 @@ ANALYZE
 B1 / активные приёмы за день
                                                 QUERY PLAN                                                
 ----------------------------------------------------------------------------------------------------------
- Sort  (cost=269.94..269.95 rows=4 width=15) (actual time=0.878..0.879 rows=4 loops=1)
+ Sort  (cost=269.94..269.95 rows=4 width=15) (actual time=0.630..0.630 rows=4 loops=1)
    Sort Key: ticket_id
    Sort Method: quicksort  Memory: 25kB
    Buffers: shared hit=89
-   ->  Seq Scan on tickets  (cost=0.00..269.90 rows=4 width=15) (actual time=0.172..0.875 rows=4 loops=1)
+   ->  Seq Scan on tickets  (cost=0.00..269.90 rows=4 width=15) (actual time=0.128..0.626 rows=4 loops=1)
          Filter: ((status = ANY ('{accepted,working}'::text[])) AND (intake_on = '2023-01-15'::date))
          Rows Removed by Filter: 12056
          Buffers: shared hit=89
  Planning:
    Buffers: shared hit=42
- Planning Time: 0.130 ms
- Execution Time: 0.886 ms
+ Planning Time: 0.118 ms
+ Execution Time: 0.639 ms
 (12 rows)
 
  ticket_id | intake_on  |  status  
@@ -27,18 +27,18 @@ B1 / активные приёмы за день
 B2 / заказы сотрудника за три дня
                                                     QUERY PLAN                                                     
 -------------------------------------------------------------------------------------------------------------------
- Sort  (cost=300.15..300.17 rows=7 width=15) (actual time=0.551..0.552 rows=7 loops=1)
+ Sort  (cost=300.15..300.17 rows=7 width=15) (actual time=0.407..0.408 rows=7 loops=1)
    Sort Key: intake_on, ticket_id
    Sort Method: quicksort  Memory: 25kB
    Buffers: shared hit=89
-   ->  Seq Scan on tickets  (cost=0.00..300.05 rows=7 width=15) (actual time=0.042..0.548 rows=7 loops=1)
+   ->  Seq Scan on tickets  (cost=0.00..300.05 rows=7 width=15) (actual time=0.018..0.404 rows=7 loops=1)
          Filter: ((intake_on >= '2023-02-01'::date) AND (intake_on <= '2023-02-03'::date) AND (technician_id = 2))
          Rows Removed by Filter: 12053
          Buffers: shared hit=89
  Planning:
    Buffers: shared hit=9
- Planning Time: 0.060 ms
- Execution Time: 0.557 ms
+ Planning Time: 0.041 ms
+ Execution Time: 0.412 ms
 (12 rows)
 
  ticket_id | intake_on  |  status   

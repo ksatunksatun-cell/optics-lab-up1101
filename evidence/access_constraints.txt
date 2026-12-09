@@ -38,7 +38,7 @@ A04 / завершение без даты | sc_owner | 23514
 BEGIN
 SET
 ERROR:  23514: new row for relation "tickets" violates check constraint "tickets_check2"
-DETAIL:  Failing row contains (1, 1, 1, 2026-11-01, 2026-11-06, done, null).
+DETAIL:  Failing row contains (3, 3, 3, 2026-11-15, 2026-11-20, done, null).
 SCHEMA NAME:  atelier
 TABLE NAME:  tickets
 CONSTRAINT NAME:  tickets_check2
@@ -121,7 +121,7 @@ LOCATION:  aclcheck_error, aclchk.c:2843
 TEMP | lens_tikhonov_op | 42501
 BEGIN
 SET
-ERROR:  42501: permission denied to create temporary tables in database "lens_tikhonov"
+ERROR:  42501: permission denied to create temporary tables in database "optics_release_v3"
 LINE 1: CREATE TEMP TABLE test_denied(x int);
                           ^
 LOCATION:  InitTempTableNamespace, namespace.c:4426
@@ -167,7 +167,7 @@ LOCATION:  aclcheck_error, aclchk.c:2843
 TEMP | lens_tikhonov_ro | 42501
 BEGIN
 SET
-ERROR:  42501: permission denied to create temporary tables in database "lens_tikhonov"
+ERROR:  42501: permission denied to create temporary tables in database "optics_release_v3"
 LINE 1: CREATE TEMP TABLE test_denied(x int);
                           ^
 LOCATION:  InitTempTableNamespace, namespace.c:4426

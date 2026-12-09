@@ -1,6 +1,7 @@
 BEGIN
 SET
 INSERT 0 12000
+INSERT 0 4800
 COMMIT
    object    | count 
 -------------+-------

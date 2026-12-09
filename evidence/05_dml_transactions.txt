@@ -8,6 +8,9 @@ COMMIT
         61 | accepted |         2
 (1 row)
 
+INSERT 0 1
+UPDATE 1
+INSERT 0 2
  ticket_id | status | released_on 
 -----------+--------+-------------
         61 | done   | 2026-12-09

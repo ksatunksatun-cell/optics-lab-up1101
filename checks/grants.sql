@@ -11,3 +11,4 @@ GRANT INSERT,UPDATE ON atelier.tickets,atelier.jobs TO lens_tikhonov_op;
 GRANT USAGE ON SEQUENCE atelier.tickets_ticket_id_seq TO lens_tikhonov_op;
 
 GRANT INSERT,UPDATE ON atelier.inspections TO lens_tikhonov_op;
+\ir lab_grants.sql

@@ -1,1 +1,17 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Фокусная мастерская</title><link rel="stylesheet" href="screen.css"><main><header><span>УП.11.01 / Фототехника</span><a href="design/erd.pdf">Схема базы</a></header><h1>Фокусная мастерская</h1><p id="state" role="status">Открываем PostgreSQL…</p><section><h2>Приём на диагностику</h2><form id="intake"><label>Устройство<select name="device" required></select></label><label>Ответственный<select name="master" required></select></label><label>Услуга<select name="service" required></select></label><label>Количество<input name="qty" type="number" min="1" value="1" required></label><label>Плановый срок<input name="due" type="date"></label><label>Комплектность<input name="kit" required></label><label>Неисправность<input name="symptom" required></label><button disabled>Оформить</button></form></section><section><h2>Журнал диагностики</h2><form id="search"><input name="search" placeholder="Номер, модель или клиент" aria-label="Поиск"><button>Найти</button></form><div id="rows"></div></section><p></p></main><script type="module" src="screen.js"></script></html>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фокусная мастерская · Лаборатория фототехники</title><link rel="stylesheet" href="screen.css">
+</head><body>
+<header><div class="brand"><i aria-hidden="true"></i>Фокусная мастерская</div><a href="design/erd.pdf">Схема базы</a></header>
+<main><div class="heading"><div><p class="kicker">Лаборатория фототехники</p><h1>Журнал испытаний</h1></div><button id="open" disabled>Новый приём</button></div>
+<p id="state" role="status">Открываем PostgreSQL…</p>
+<div class="workspace"><aside><h2>Квитанции</h2><form id="search"><input type="search" name="search" placeholder="Номер, модель, клиент" aria-label="Найти квитанцию"><button>Найти</button></form>
+<div id="rows" aria-label="Список квитанций"></div></aside><section id="detail" aria-label="Протокол выбранной квитанции"></section></div></main>
+<dialog id="dialog"><form id="intake"><div class="dialog-head"><h2>Приём фототехники</h2><button type="button" id="close" aria-label="Закрыть">Закрыть</button></div>
+<label>Устройство<select name="device" required></select></label><label>Ответственный<select name="master" required></select></label>
+<label>Методика испытаний<select name="protocol" required></select></label><label>Услуга<select name="service" required></select></label>
+<label>Количество<input name="qty" type="number" min="1" value="1" required></label><label>Плановый срок<input name="due" type="date"></label>
+<label>Комплектность<input name="kit" required></label><label>Неисправность<input name="symptom" required></label>
+<p id="error" role="alert"></p><button>Оформить квитанцию</button></form></dialog>
+<script type="module" src="screen.js"></script></body></html>

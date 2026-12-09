@@ -67,3 +67,40 @@
 | quantity | integer NOT NULL DEFAULT 1 CHECK (quantity > 0) |
 | quoted_rate | numeric(10,2) NOT NULL CHECK (quoted_rate >= 0) |
 | Условие строки | PRIMARY KEY (ticket_id, tariff_id) |
+
+## protocols — Методики испытаний
+
+| Поле | Тип, обязательность, ключи, значения по умолчанию и ограничения |
+|---|---|
+| protocol_id | integer PRIMARY KEY |
+| title | text NOT NULL UNIQUE |
+
+## criteria — Контрольные точки, стенды, единицы и допуски
+
+| Поле | Тип, обязательность, ключи, значения по умолчанию и ограничения |
+|---|---|
+| criterion_id | integer PRIMARY KEY |
+| protocol_id | integer NOT NULL REFERENCES protocols |
+| measure | text NOT NULL |
+| fixture | text NOT NULL |
+| unit | text NOT NULL |
+| low | numeric(9,3) NOT NULL |
+| high | numeric(9,3) NOT NULL CHECK (high >= low) |
+| Условие строки | UNIQUE (protocol_id, measure) |
+
+## routes — Назначенная методика квитанции
+
+| Поле | Тип, обязательность, ключи, значения по умолчанию и ограничения |
+|---|---|
+| ticket_id | integer PRIMARY KEY REFERENCES tickets ON DELETE CASCADE |
+| protocol_id | integer NOT NULL REFERENCES protocols |
+
+## readings — История повторных измерений
+
+| Поле | Тип, обязательность, ключи, значения по умолчанию и ограничения |
+|---|---|
+| reading_id | bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY |
+| ticket_id | integer NOT NULL REFERENCES routes ON DELETE CASCADE |
+| criterion_id | integer NOT NULL REFERENCES criteria |
+| reading | numeric(9,3) NOT NULL CHECK (reading <> 'NaN'::numeric) |
+| recorded_at | timestamptz NOT NULL DEFAULT clock_timestamp() |

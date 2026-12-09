@@ -1,4 +1,11 @@
 Output format is unaligned.
+criteria|criterion_id|integer|NO|-|NO
+criteria|protocol_id|integer|NO|-|NO
+criteria|measure|text|NO|-|NO
+criteria|fixture|text|NO|-|NO
+criteria|unit|text|NO|-|NO
+criteria|low|numeric|NO|-|NO
+criteria|high|numeric|NO|-|NO
 gear|gear_id|integer|NO|-|YES
 gear|owner_id|integer|NO|-|NO
 gear|model|text|NO|-|NO
@@ -15,6 +22,26 @@ jobs|quoted_rate|numeric|NO|-|NO
 owners|owner_id|integer|NO|-|YES
 owners|display_name|text|NO|-|NO
 owners|email|text|NO|-|NO
+protocol_sheet|ticket_id|integer|YES|-|NO
+protocol_sheet|criterion_id|integer|YES|-|NO
+protocol_sheet|protocol_id|integer|YES|-|NO
+protocol_sheet|measure|text|YES|-|NO
+protocol_sheet|fixture|text|YES|-|NO
+protocol_sheet|unit|text|YES|-|NO
+protocol_sheet|low|numeric|YES|-|NO
+protocol_sheet|high|numeric|YES|-|NO
+protocol_sheet|reading|numeric|YES|-|NO
+protocol_sheet|reading_id|bigint|YES|-|NO
+protocol_sheet|passed|boolean|YES|-|NO
+protocols|protocol_id|integer|NO|-|NO
+protocols|title|text|NO|-|NO
+readings|reading_id|bigint|NO|-|YES
+readings|ticket_id|integer|NO|-|NO
+readings|criterion_id|integer|NO|-|NO
+readings|reading|numeric|NO|-|NO
+readings|recorded_at|timestamp with time zone|NO|clock_timestamp()|NO
+routes|ticket_id|integer|NO|-|NO
+routes|protocol_id|integer|NO|-|NO
 tariffs|tariff_id|integer|NO|-|YES
 tariffs|title|text|NO|-|NO
 tariffs|rate|numeric|NO|-|NO
@@ -27,6 +54,10 @@ tickets|intake_on|date|NO|CURRENT_DATE|NO
 tickets|due_on|date|YES|-|NO
 tickets|status|text|NO|'accepted'::text|NO
 tickets|released_on|date|YES|-|NO
+atelier.criteria|criteria_check|CHECK ((high >= low))
+atelier.criteria|criteria_pkey|PRIMARY KEY (criterion_id)
+atelier.criteria|criteria_protocol_id_fkey|FOREIGN KEY (protocol_id) REFERENCES atelier.protocols(protocol_id)
+atelier.criteria|criteria_protocol_id_measure_key|UNIQUE (protocol_id, measure)
 atelier.gear|gear_model_check|CHECK ((btrim(model) <> ''::text))
 atelier.gear|gear_owner_id_fkey|FOREIGN KEY (owner_id) REFERENCES atelier.owners(owner_id) ON UPDATE RESTRICT ON DELETE RESTRICT
 atelier.gear|gear_pkey|PRIMARY KEY (gear_id)
@@ -46,6 +77,15 @@ atelier.owners|owners_display_name_check|CHECK ((btrim(display_name) <> ''::text
 atelier.owners|owners_email_check|CHECK (((email = lower(email)) AND (POSITION(('@'::text) IN (email)) > 1)))
 atelier.owners|owners_email_key|UNIQUE (email)
 atelier.owners|owners_pkey|PRIMARY KEY (owner_id)
+atelier.protocols|protocols_pkey|PRIMARY KEY (protocol_id)
+atelier.protocols|protocols_title_key|UNIQUE (title)
+atelier.readings|readings_criterion_id_fkey|FOREIGN KEY (criterion_id) REFERENCES atelier.criteria(criterion_id)
+atelier.readings|readings_pkey|PRIMARY KEY (reading_id)
+atelier.readings|readings_reading_check|CHECK ((reading <> 'NaN'::numeric))
+atelier.readings|readings_ticket_id_fkey|FOREIGN KEY (ticket_id) REFERENCES atelier.routes(ticket_id) ON DELETE CASCADE
+atelier.routes|routes_pkey|PRIMARY KEY (ticket_id)
+atelier.routes|routes_protocol_id_fkey|FOREIGN KEY (protocol_id) REFERENCES atelier.protocols(protocol_id)
+atelier.routes|routes_ticket_id_fkey|FOREIGN KEY (ticket_id) REFERENCES atelier.tickets(ticket_id) ON DELETE CASCADE
 atelier.tariffs|tariffs_pkey|PRIMARY KEY (tariff_id)
 atelier.tariffs|tariffs_rate_check|CHECK ((rate >= (0)::numeric))
 atelier.tariffs|tariffs_title_check|CHECK ((btrim(title) <> ''::text))
@@ -59,6 +99,8 @@ atelier.tickets|tickets_gear_id_fkey|FOREIGN KEY (gear_id) REFERENCES atelier.ge
 atelier.tickets|tickets_pkey|PRIMARY KEY (ticket_id)
 atelier.tickets|tickets_status_check|CHECK ((status = ANY (ARRAY['accepted'::text, 'working'::text, 'done'::text, 'cancelled'::text])))
 atelier.tickets|tickets_technician_id_fkey|FOREIGN KEY (technician_id) REFERENCES atelier.technicians(technician_id) ON UPDATE RESTRICT ON DELETE RESTRICT
+criteria|criteria_pkey|CREATE UNIQUE INDEX criteria_pkey ON atelier.criteria USING btree (criterion_id)
+criteria|criteria_protocol_id_measure_key|CREATE UNIQUE INDEX criteria_protocol_id_measure_key ON atelier.criteria USING btree (protocol_id, measure)
 gear|gear_pkey|CREATE UNIQUE INDEX gear_pkey ON atelier.gear USING btree (gear_id)
 gear|gear_serial_key|CREATE UNIQUE INDEX gear_serial_key ON atelier.gear USING btree (serial)
 inspections|inspections_pkey|CREATE UNIQUE INDEX inspections_pkey ON atelier.inspections USING btree (ticket_id)
@@ -68,19 +110,29 @@ tickets|ix_tickets_technicians_received|CREATE INDEX ix_tickets_technicians_rece
 jobs|jobs_pkey|CREATE UNIQUE INDEX jobs_pkey ON atelier.jobs USING btree (ticket_id, tariff_id)
 owners|owners_email_key|CREATE UNIQUE INDEX owners_email_key ON atelier.owners USING btree (email)
 owners|owners_pkey|CREATE UNIQUE INDEX owners_pkey ON atelier.owners USING btree (owner_id)
+protocols|protocols_pkey|CREATE UNIQUE INDEX protocols_pkey ON atelier.protocols USING btree (protocol_id)
+protocols|protocols_title_key|CREATE UNIQUE INDEX protocols_title_key ON atelier.protocols USING btree (title)
+readings|readings_history|CREATE INDEX readings_history ON atelier.readings USING btree (ticket_id, criterion_id, reading_id DESC)
+readings|readings_pkey|CREATE UNIQUE INDEX readings_pkey ON atelier.readings USING btree (reading_id)
+routes|routes_pkey|CREATE UNIQUE INDEX routes_pkey ON atelier.routes USING btree (ticket_id)
 tariffs|tariffs_pkey|CREATE UNIQUE INDEX tariffs_pkey ON atelier.tariffs USING btree (tariff_id)
 tariffs|tariffs_title_key|CREATE UNIQUE INDEX tariffs_title_key ON atelier.tariffs USING btree (title)
 technicians|technicians_pkey|CREATE UNIQUE INDEX technicians_pkey ON atelier.technicians USING btree (technician_id)
 tickets|tickets_pkey|CREATE UNIQUE INDEX tickets_pkey ON atelier.tickets USING btree (ticket_id)
+criteria|6|1208e58a39a65464202c998031bbcc30
 gear|38|d2aca12e68c008cb53cc50c832dc929a
 inspections|60|79fb0a98449590b3fc556ff0cf547dff
 jobs|12120|fda43e22730094d50a81ad615a4b09c6
 owners|24|a5ea8091f4bce574a42cbd54c2d67c39
+protocols|3|e887341a2842d40827ede69cceae6fda
+readings|12|8d2006f0bc51b00d5989344c496af2f2
+routes|4824|582a356fea3e05e5e4a167adfd6bba3a
 tariffs|10|fe6d591854291158dd770ba1599f88cc
 technicians|5|3c670a87ac3f451e2cdc1a0715bb4901
 tickets|12060|9da954d8156ccd2bfee2efc14c65079a
 gear_gear_id_seq|38|t
 owners_owner_id_seq|24|t
+readings_reading_id_seq|14|t
 tariffs_tariff_id_seq|11|t
 technicians_technician_id_seq|6|t
 tickets_ticket_id_seq|12064|t

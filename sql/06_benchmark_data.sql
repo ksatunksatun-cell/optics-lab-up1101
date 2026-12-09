@@ -13,4 +13,7 @@ WITH added AS (
 INSERT INTO jobs(ticket_id,tariff_id,quantity,quoted_rate)
 SELECT a.ticket_id,s.tariff_id,1+(a.ticket_id%3),s.rate FROM added a
 JOIN tariffs s ON s.tariff_id=1+a.ticket_id%10;
+INSERT INTO routes(ticket_id,protocol_id)
+SELECT ticket_id,1+ticket_id%3 FROM tickets t
+WHERE status IN ('accepted','working') AND NOT EXISTS (SELECT FROM routes r WHERE r.ticket_id=t.ticket_id);
 COMMIT;
